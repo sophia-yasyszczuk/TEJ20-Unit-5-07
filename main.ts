@@ -6,40 +6,69 @@
 */
 
 // variables
+
 let distance = 0
 
+
+
 // setup
+
 basic.showIcon(IconNames.Happy)
 
+
+
 // button a
+
 input.onButtonPressed(Button.A, function () {
 
-  while (true) {
+    while (true) {
 
-  // read distance sensor
-  distance = sonar.ping(
-  DigitalPin.P8,
-  DigitalPin.P12,
-  PingUnit.Centimeters
- )
- basic.showNumber(distance)
- basic.pause(100)
+        // read distance sensor
 
- if (distance < 10) {
-  robotbit.StpCarMove(0, 0)
-  basic.pause(500)
+        distance = sonar.ping(
 
-  // reverse 10 cm
-  robotbit.StpCarMove(-10, 48)
-  basic.pause(1000)
+            DigitalPin.P8,
 
-  // turn 90 degrees
-  robotbit.StpCarTurn(90, 48, 125)
-  basic.pause(1000)
+            DigitalPin.P12,
+
+            PingUnit.Centimeters
+
+        )
+
+        basic.showNumber(distance)
+
+        basic.pause(100)
 
 
 
- } else {
-  // Otherwise move forward
-  robotbit.StpCarMove(10, 48) 
- } 
+        if (distance < 10) {
+
+            robotbit.StpCarMove(0, 0)
+
+            basic.pause(500)
+
+
+
+            // reverse 10 cm
+
+            robotbit.StpCarMove(-10, 48)
+
+            basic.pause(1000)
+
+
+
+            // turn 90 degrees
+
+            robotbit.StpCarTurn(90, 48, 125)
+
+            basic.pause(1000)
+
+
+
+        } else {
+
+            // Otherwise move forward
+
+            robotbit.StpCarMove(10, 48)
+
+        }
